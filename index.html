@@ -201,6 +201,13 @@
   summary { cursor: pointer; font-weight: 800; }
   details p { margin: 8px 0 0; color: #d4d4da; }
   footer { margin: 30px 0 10px; text-align: center; color: var(--dim); font-size: 12px; }
+  /* Knopf zur Hilfe-Seite (29.11.) */
+  .helpBtn { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; height: 48px; border-radius: 13px; background: rgba(11,11,13,.55); border: 2px solid var(--acc); color: var(--acc2); font: 800 16px var(--body); letter-spacing: .3px; text-decoration: none; }
+  .helpBtn:active { transform: translateY(1px); }
+  .helpCard { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: rgba(106,209,63,.10); border: 1px solid rgba(106,209,63,.45); color: var(--text); text-decoration: none; margin-bottom: 10px; }
+  .helpCard b { font: 400 21px/1.1 var(--head); letter-spacing: .5px; display: block; }
+  .helpCard span { color: #d4d4da; font-size: 14px; }
+  .helpCard .go { margin-left: auto; flex: none; color: var(--acc); font: 800 22px var(--body); }
 
   /* ---------- Leiste unten ---------- */
   nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding-bottom: env(safe-area-inset-bottom); background: rgba(12,12,15,.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line2); }
@@ -238,6 +245,7 @@
         <input name="q" id="q-start" maxlength="40" placeholder="Dein TikTok-Name" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="TikTok-Name">
         <button class="btn" type="submit">Haus zeigen</button>
       </form>
+      <a class="helpBtn" href="hilfe.html">❓ So funktioniert's</a>
     </div>
 
     <a class="wa" href="https://whatsapp.com/channel/0029VbEgmqf4o7qE9rlr9U0A" target="_blank" rel="noopener noreferrer">
@@ -292,6 +300,7 @@
   <!-- ===================================================== So geht's -->
   <section id="v-regeln" class="view">
     <h2>So geht's</h2>
+    <a class="helpCard" href="hilfe.html"><span style="font-size:30px">❓</span><div><b>Die ganze Anleitung</b><span>Alle Chat-Befehle, Stufen, Spiele und Fragen – einfach erklärt.</span></div><span class="go">→</span></a>
     <div class="steps">
       <div class="step"><div><b>Komm in den LIVE</b><p>Stinkhausen läuft im TikTok-LIVE von <a href="https://www.tiktok.com/@stinkhausen" target="_blank" rel="noopener noreferrer">@stinkhausen</a>. Bürgermeister Momo führt dich durch die Straßen der Minecraft-Stadt.</p></div></div>
       <div class="step"><div><b>Mitspielen = eigenes Haus</b><p>Mitspielen kann jeder, der im LIVE dabei ist. Wer mitspielt, bekommt ein eigenes Haus mit seinem Namen.</p></div></div>
@@ -305,7 +314,7 @@
     <details><summary>Wie schnell wird die Seite aktualisiert?</summary><p>Fast in Echtzeit: Die Zahlen kommen direkt aus dem Spiel und sind höchstens ein paar Sekunden alt.</p></details>
     <details><summary>Was hat Stinkhausen mit Gitterkönig zu tun?</summary><p>Beides sind Spiele im TikTok-LIVE mit Momo. In Gitterkönig wohnst du in einer Zelle, in Stinkhausen in einem Haus. Neuigkeiten zu beiden gibt es im gemeinsamen WhatsApp-Kanal.</p></details>
     <details><summary>Wer ist Momo?</summary><p>Momo ist der Bürgermeister von Stinkhausen – eine KI-Figur mit eigener Stimme, die im LIVE alles kommentiert und den Chat liest.</p></details>
-    <details><summary>Datenschutz</summary><p>Diese Seite setzt keine Cookies und zählt keine Besucher. Tippst du auf „merken“, merkt sich nur dein eigenes Gerät, welches Haus deins ist (eine kurze Nummer im Browser) – mit „Vergessen“ ist sie wieder weg. Die Seite liegt bei GitHub Pages, die Zahlen kommen über Cloudflare vom Stadt-Rechner; beide verarbeiten dabei technisch deine IP-Adresse. Gezeigt werden nur Anzeigenamen, Stufe und Platz – unpassende Namen werden ausgeblendet.</p></details>
+    <details><summary>Datenschutz</summary><p>Diese Seite setzt keine Cookies. Besuche werden nur anonym als Tageszahl gezählt (wie viele Aufrufe und Suchen es gab) – ohne Namen, ohne gespeicherte IP-Adresse, ohne fremde Dienste. Tippst du auf „merken“, merkt sich nur dein eigenes Gerät, welches Haus deins ist (eine kurze Nummer im Browser) – mit „Vergessen“ ist sie wieder weg. Die Seite liegt bei GitHub Pages, die Zahlen kommen über Cloudflare vom Stadt-Rechner; beide verarbeiten dabei technisch deine IP-Adresse. Gezeigt werden nur Anzeigenamen, Stufe und Platz – unpassende Namen werden ausgeblendet.</p></details>
   </section>
   <footer>STINKHAUSEN · ein Spiel im TikTok-LIVE von <a href="https://www.tiktok.com/@stinkhausen" target="_blank" rel="noopener noreferrer">@stinkhausen</a> · Momo spricht mit KI-Stimme<br>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.<br><span id="updated"></span></footer>
 </main>
@@ -398,6 +407,8 @@ async function get (p) {
   online(false)
   throw new Error('offline')
 }
+// anonymer Besucherzähler (29.11.): nur „Seite geöffnet / gesucht / Haus angesehen“, nie der gesuchte Name
+function ping (s) { if (location.protocol === 'file:') return; base().then(b => fetch(b + '/ping?seite=' + s, { cache: 'no-store', credentials: 'omit', keepalive: true })).catch(() => {}) }
 let isOnline = true
 function online (on, j) {
   isOnline = on
@@ -476,6 +487,7 @@ async function loadHaus (first) {
   let d
   try { d = await get('/api/haus?' + (want.k ? 'k=' + encodeURIComponent(want.k) : 'name=' + encodeURIComponent(want.q))) } catch (_) { if (first) put(box, ''); return }
   if (want !== haus) return // inzwischen etwas anderes gesucht
+  if (d.found && first) ping('ansicht')
   if (d.found) return showHaus(d.haus)
   if (d.vorschlaege && d.vorschlaege.length) {
     return put(box, `<div class="card"><b style="font:400 21px var(--head);letter-spacing:.5px">MEINST DU EINS VON DIESEN HÄUSERN?</b><div class="sugg">${d.vorschlaege.map(x => rowHtml(x, '', true)).join('')}</div></div>`)
@@ -548,8 +560,8 @@ document.addEventListener('click', e => {
   if (item) openHaus({ k: item.dataset.k, search: !!item.dataset.search })
 })
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('king')) e.target.click() })
-$('f-haus').addEventListener('submit', e => { e.preventDefault(); const q = $('q-haus').value.trim(); if (q) openHaus({ q, search: true }) })
-$('f-start').addEventListener('submit', e => { e.preventDefault(); const q = $('q-start').value.trim(); if (q) openHaus({ q, search: true }) })
+$('f-haus').addEventListener('submit', e => { e.preventDefault(); const q = $('q-haus').value.trim(); if (q) { ping('suche'); openHaus({ q, search: true }) } })
+$('f-start').addEventListener('submit', e => { e.preventDefault(); const q = $('q-start').value.trim(); if (q) { ping('suche'); openHaus({ q, search: true }) } })
 // „Mein Haus“ unten antippen = immer zurück zum eigenen Haus (nicht zum zuletzt angesehenen fremden)
 document.querySelector('nav.tabs a[data-v="haus"]').addEventListener('click', () => { resetHaus = true; if (view === 'haus') show('haus') })
 window.addEventListener('hashchange', route)
@@ -558,6 +570,7 @@ setInterval(() => { if (!document.hidden && view !== 'stufen' && view !== 'regel
 // direkter Link mit ?name=… : gleich das Haus zeigen
 try { const q = new URLSearchParams(location.search).get('name'); if (q) { haus = { q: q.slice(0, 40), k: '', search: true }; $('q-haus').value = haus.q; if (location.hash !== '#haus') history.replaceState(null, '', location.pathname + location.search + '#haus') } } catch (_) {}
 route()
+ping('start')
 </script>
 </body>
 </html>
