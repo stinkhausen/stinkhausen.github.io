@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STINKHAUSEN – So funktioniert's</title>
+<meta name="description" content="So funktioniert Stinkhausen, die Minecraft-Stadt aus dem TikTok-LIVE: reinkommen, Chat-Befehle, Stufen, Spiele und Fragen – einfach erklärt.">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="STINKHAUSEN – So funktioniert's">
+<meta property="og:description" content="Reinkommen, Chat-Befehle, Stufen und Spiele der Minecraft-Stadt aus dem TikTok-LIVE.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0d'/%3E%3Cpath d='M5 15L16 6l11 9z' fill='%23e0663f'/%3E%3Crect x='8' y='15' width='16' height='11' fill='%23c98d55'/%3E%3Crect x='14' y='19' width='4' height='7' fill='%236b4226'/%3E%3Crect x='3' y='26' width='26' height='3' fill='%236ad13f'/%3E%3C/svg%3E">
+<!-- STINKHAUSEN – Hilfe-Seite „So funktioniert's“ (29.11.2026). Liegt neben index.html auf GitHub Pages (hilfe.html) und
+     wird auch vom Datenserver unter /hilfe.html ausgeliefert. Alles hier steht so im Spiel-Code (modules\dorf\…, Stand
+     29.11.). Auflage 16: keine Bitten um Likes/Folgen/Teilen/Geschenke, keine Beträge, keine Schwellen.
+     Beim Laden meldet sich die Seite EINMAL anonym beim Datenserver (/ping?seite=hilfe) – keine Cookies, keine Namen. -->
+<style>
+  :root {
+    --bg: #0b0b0d; --panel: #15151a; --panel2: #1c1c23; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
+    --text: #f3f3f5; --muted: #9ea3ad; --dim: #6c717b;
+    --acc: #6ad13f; --acc2: #a8ee7e; --ink: #0b1a04; --red: #ff3b3b; --gold: #ffd84a; --sky1: #1c2c4a; --sky2: #121a2b;
+    --g0: #c98d55; --g1: #e0663f; --g2: #3fe0c5; --g3: #b46bff; --g4: #ffd84a;
+    --head: Impact, "Haettenschweiler", "Arial Narrow Bold", "Franklin Gothic Bold", "Bahnschrift", sans-serif;
+    --body: "Bahnschrift", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --r: 16px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 116px; }
+  body { margin: 0; min-height: 100vh; color: var(--text); font: 16px/1.5 var(--body); overflow-x: hidden; background:
+      radial-gradient(1200px 600px at 50% -200px, rgba(106,209,63,.15), transparent 70%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 2px, transparent 2px 46px), var(--bg);
+    padding-bottom: calc(env(safe-area-inset-bottom) + 24px); }
+  a { color: var(--acc2); }
+  img { max-width: 100%; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  .tape { height: 12px; background: repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 6px, transparent 6px 12px) 0 0 / 100% 5px no-repeat, linear-gradient(#5cb531 0 5px, #8a5a35 5px); box-shadow: inset 0 -2px 0 #6b4226; }
+  header { position: sticky; top: 0; z-index: 20; background: rgba(11,11,13,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 10px; height: 56px; }
+  .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text); min-width: 0; }
+  .logo svg { width: 30px; height: 30px; flex: none; }
+  .logo b { font: 400 25px/1 var(--head); letter-spacing: 1.5px; white-space: nowrap; }
+  .logo b i { font-style: normal; color: var(--acc); }
+  .back { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px; background: #23232b; border: 1px solid var(--line2); color: var(--text); font: 800 13px var(--body); text-decoration: none; white-space: nowrap; }
+  @media (max-width: 360px) { .logo b { font-size: 21px; } .back { padding: 7px 10px; } }
+  /* Sprungleiste */
+  .jump { display: flex; gap: 8px; overflow-x: auto; padding: 9px 0 10px; scrollbar-width: none; }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump a { flex: none; padding: 7px 12px; border-radius: 999px; background: #1b1b21; border: 1px solid var(--line2); color: #dcdce2; font: 700 13px var(--body); text-decoration: none; white-space: nowrap; }
+  .jump a.on { background: var(--acc); border-color: var(--acc); color: var(--ink); }
+
+  .hero { position: relative; overflow: hidden; margin-top: 16px; padding: 22px 18px 20px; border-radius: 20px; border: 1px solid rgba(106,209,63,.35);
+    background: linear-gradient(160deg, rgba(106,209,63,.22), rgba(106,209,63,.03) 55%), var(--panel); }
+  .hero::after { content: ''; position: absolute; right: -6px; bottom: 0; width: 210px; height: 120px; opacity: .2; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 120'%3E%3Cg fill='%23a8ee7e'%3E%3Crect x='0' y='70' width='26' height='50'/%3E%3Cpath d='M0 70l13-12 13 12z'/%3E%3Crect x='32' y='44' width='30' height='76'/%3E%3Crect x='68' y='60' width='22' height='60'/%3E%3Cpath d='M66 60l13-14 13 14z'/%3E%3Crect x='96' y='20' width='26' height='100'/%3E%3Crect x='104' y='8' width='10' height='12'/%3E%3Crect x='128' y='52' width='34' height='68'/%3E%3Cpath d='M126 52l19-16 19 16z'/%3E%3Crect x='168' y='34' width='20' height='86'/%3E%3Crect x='192' y='64' width='18' height='56'/%3E%3C/g%3E%3C/svg%3E") right bottom / contain no-repeat; }
+  .hero .tag { position: relative; z-index: 1; font: 800 12px var(--body); letter-spacing: 2px; color: var(--acc2); text-transform: uppercase; }
+  .hero h1 { position: relative; z-index: 1; margin: 6px 0 0; font: 400 40px/0.98 var(--head); letter-spacing: 1px; text-transform: uppercase; }
+  .hero h1 em { font-style: normal; color: var(--acc); }
+  .hero p { position: relative; z-index: 1; margin: 12px 0 0; color: #dcdce2; max-width: 40ch; }
+
+  section { padding-top: 8px; }
+  h2 { font: 400 28px/1.05 var(--head); letter-spacing: 1.2px; margin: 34px 0 14px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ''; flex: none; width: 6px; height: 24px; background: var(--acc); border-radius: 2px; }
+  h3 { font: 400 21px/1.1 var(--head); letter-spacing: .6px; margin: 22px 0 10px; text-transform: uppercase; color: #e9e9ee; }
+  .lead { margin: -4px 0 14px; color: #cfcfd6; }
+  .muted { color: var(--muted); }
+
+  /* Schritte */
+  .steps { display: grid; gap: 10px; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .step { position: relative; padding: 16px 14px 14px; border-radius: 16px; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); }
+  .step .n { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--acc); color: var(--ink); font: 400 20px var(--head); }
+  .step .ic { font-size: 38px; line-height: 1; }
+  .step b { display: block; margin-top: 8px; font: 400 22px/1.1 var(--head); letter-spacing: .5px; }
+  .step p { margin: 6px 0 0; color: #d4d4da; font-size: 15px; }
+
+  /* Liste mit Symbolen */
+  .facts { display: grid; gap: 8px; }
+  .fact { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 11px 13px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+  .fact .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: #23232b; }
+  .fact p { margin: 0; color: #dcdce2; font-size: 15px; }
+  .fact p b { color: #fff; }
+
+  /* Chat-Befehle */
+  .tip { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: #13200d; border: 1px dashed rgba(106,209,63,.5); color: #d9f2cd; font-size: 14px; margin-bottom: 12px; }
+  .cmds { display: grid; gap: 8px; }
+  .cmd { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 13px; border-radius: 14px; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); }
+  @media (min-width: 560px) { .cmd { grid-template-columns: 172px 1fr; align-items: start; } }
+  .k { justify-self: start; display: inline-flex; align-items: center; gap: 7px; max-width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(106,209,63,.55); background: #0e160a; color: var(--acc2); font: 700 17px/1.2 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; cursor: pointer; text-align: left; word-break: break-word; }
+  .k::after { content: '⧉'; font: 400 14px var(--body); color: var(--dim); }
+  .k:active { transform: translateY(1px); }
+  .cmd b { display: block; font-size: 16px; }
+  .cmd p { margin: 3px 0 0; color: #d0d0d6; font-size: 15px; }
+  .cmd .ex { display: inline-block; margin-top: 7px; padding: 5px 10px; border-radius: 12px 12px 12px 3px; background: #26262e; color: #e9e9ee; font-size: 13px; }
+  .cmd .ex::before { content: '💬 '; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .tg { padding: 3px 8px; border-radius: 7px; background: #24242c; border: 1px solid var(--line2); color: #cfcfd6; font: 700 12px var(--body); }
+  .tg.g { background: rgba(106,209,63,.14); border-color: rgba(106,209,63,.45); color: var(--acc2); }
+  .colors { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .colors button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 6px; border-radius: 999px; background: #1f1f26; border: 1px solid var(--line2); color: var(--text); font: 600 13px var(--body); cursor: pointer; }
+  .colors i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); }
+  .pets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+  @media (min-width: 560px) { .pets { grid-template-columns: repeat(3, 1fr); } }
+  .pet { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 12px; background: #1f1f26; border: 1px solid var(--line2); cursor: pointer; color: var(--text); font: inherit; text-align: left; }
+  .pet span { font-size: 26px; }
+  .pet b { display: block; font-size: 15px; }
+  .pet small { color: var(--muted); font-size: 12px; }
+
+  /* Aufsteigen */
+  .count { display: grid; gap: 8px; }
+  @media (min-width: 560px) { .count { grid-template-columns: repeat(3, 1fr); } }
+  .cnt { padding: 13px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+  .cnt .ic { font-size: 26px; }
+  .cnt b { display: block; margin-top: 4px; font: 400 20px/1.1 var(--head); letter-spacing: .4px; }
+  .cnt p { margin: 4px 0 0; color: #cfcfd6; font-size: 14px; }
+  .cnt.no { border-style: dashed; }
+  .grp { margin-top: 18px; }
+  .grp .gh { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font: 400 21px var(--head); letter-spacing: .8px; text-transform: uppercase; }
+  .grp .gh .gi { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-size: 18px; }
+  .grp .gh small { margin-left: auto; white-space: nowrap; font: 700 12px var(--body); color: var(--muted); letter-spacing: .5px; text-transform: none; }
+  .lvls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 560px) { .lvls { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 720px) { .lvls { grid-template-columns: repeat(5, 1fr); } }
+  .lvl { border-radius: 12px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); }
+  .lvl .pic { aspect-ratio: 4 / 3; padding: 5px; background: radial-gradient(ellipse at 50% 88%, rgba(168,238,126,.16), transparent 62%), linear-gradient(180deg, var(--sky1), var(--sky2)); display: grid; place-items: center; }
+  .lvl .pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .lvl .pic.noimg img { display: none; }
+  .lvl .pic.noimg::after { content: '🏠'; font-size: 28px; }
+  .lvl .t { padding: 7px 9px 9px; }
+  .lvl .t small { display: block; font: 800 11px var(--body); letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+  .lvl .t b { display: block; font: 400 17px/1.1 var(--head); letter-spacing: .3px; }
+
+  /* LIVE-Bild */
+  .ovl { display: grid; gap: 16px; align-items: start; }
+  @media (min-width: 620px) { .ovl { grid-template-columns: 250px 1fr; } }
+  .phone { justify-self: center; width: min(250px, 72vw); aspect-ratio: 9 / 16; border-radius: 26px; padding: 8px; background: #000; border: 2px solid #2b2b33; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+  .scr { position: relative; width: 100%; height: 100%; border-radius: 19px; overflow: hidden;
+    background: linear-gradient(180deg, #5d93d6 0 34%, #87b9ea 34% 40%, #5cb531 40% 43%, #8a5a35 43% 100%); }
+  .scr::before { content: ''; position: absolute; left: 6%; right: 6%; top: 25%; height: 18%; background:
+      linear-gradient(#e0663f, #e0663f) 8% 0 / 22% 34% no-repeat, linear-gradient(#c98d55, #c98d55) 8% 100% / 22% 66% no-repeat,
+      linear-gradient(#b46bff, #b46bff) 48% 0 / 18% 30% no-repeat, linear-gradient(#ececec, #ececec) 48% 100% / 18% 70% no-repeat,
+      linear-gradient(#3fe0c5, #3fe0c5) 88% 100% / 20% 100% no-repeat; opacity: .9; }
+  .ob { position: absolute; border-radius: 6px; border: 2px solid var(--gold); background: rgba(11,11,13,.62); display: grid; place-items: center; }
+  .ob b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #1a1400; font: 900 12px var(--body); }
+  .legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .legend li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; padding: 10px 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 15px; color: #d6d6dc; }
+  .legend li > b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #1a1400; font: 900 13px var(--body); }
+  .legend strong { color: #fff; }
+
+  /* Spiele */
+  .games { display: grid; gap: 10px; }
+  @media (min-width: 620px) { .games { grid-template-columns: repeat(2, 1fr); } }
+  .game { position: relative; padding: 15px 14px 14px; border-radius: 16px; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); }
+  .game .ic { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; font-size: 28px; background: #23232b; }
+  .game b { display: block; margin-top: 9px; font: 400 22px/1.1 var(--head); letter-spacing: .5px; }
+  .game .when { display: inline-block; margin-top: 5px; padding: 2px 8px; border-radius: 7px; background: rgba(106,209,63,.14); color: var(--acc2); font: 800 12px var(--body); }
+  .game p { margin: 7px 0 0; color: #d0d0d6; font-size: 15px; }
+  .game .k { margin-top: 8px; font-size: 15px; padding: 6px 10px; }
+
+  /* Website + Hashtags */
+  .card { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; }
+  .ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+  .ol li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; color: #dcdce2; }
+  .ol li::before { counter-increment: s; content: counter(s); width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--acc); color: var(--ink); font: 400 20px var(--head); }
+  .btn { height: 50px; padding: 0 18px; border: 0; border-radius: 13px; background: var(--acc); color: var(--ink); font: 800 15px var(--body); letter-spacing: .4px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; white-space: nowrap; }
+  .btn.ghost { background: #23232b; color: var(--text); border: 1px solid var(--line2); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .row .btn { flex: 1 1 200px; }
+  .hash { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hash button { padding: 10px 14px; border-radius: 999px; background: #1b2616; border: 1px solid rgba(106,209,63,.5); color: var(--acc2); font: 800 16px var(--body); cursor: pointer; }
+  .wa { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 11px 13px; border-radius: 12px; background: #0c3b25; border: 1px solid #25d366; color: #d6f5e3; font-size: 14px; text-decoration: none; }
+  .wa b { color: #25d366; white-space: nowrap; }
+
+  /* Fragen */
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 13px 14px; margin-top: 8px; }
+  summary { cursor: pointer; font-weight: 800; list-style: none; display: flex; align-items: center; gap: 10px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; margin-left: auto; color: var(--acc); font: 800 22px/1 var(--body); }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 8px 0 0; color: #d4d4da; }
+  .safe { margin-top: 14px; padding: 14px; border-radius: 14px; background: #111a0d; border: 1px solid rgba(106,209,63,.35); }
+  .safe b { font: 400 20px var(--head); letter-spacing: .5px; }
+  .safe ul { margin: 8px 0 0; padding-left: 20px; color: #d8e8d0; }
+  footer { margin: 34px 0 10px; text-align: center; color: var(--dim); font-size: 12px; line-height: 1.6; }
+  .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 40; padding: 10px 16px; border-radius: 999px; background: var(--acc); color: var(--ink); font: 800 14px var(--body); transition: .2s; max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  :focus-visible { outline: 3px solid var(--acc2); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="tape" aria-hidden="true"></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="./" aria-label="Stinkhausen – Startseite">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15L16 5l12 10z" fill="#e0663f"/><rect x="7" y="15" width="18" height="11" fill="#c98d55"/><rect x="10" y="18" width="4" height="4" fill="#ffd84a"/><rect x="18" y="19" width="4" height="7" fill="#6b4226"/><rect x="2" y="26" width="28" height="3.5" rx="1" fill="#6ad13f"/></svg>
+      <b>STINK<i>HAUSEN</i></b>
+    </a>
+    <a class="back" href="./">← Startseite</a>
+  </div>
+  <nav class="wrap jump" aria-label="Kapitel">
+    <a href="#rein">🚪 Reinkommen</a><a href="#chat">💬 Chat</a><a href="#stufen">⬆️ Aufsteigen</a><a href="#bild">📺 LIVE-Bild</a><a href="#spiele">🏎️ Spiele</a><a href="#website">🔎 Website</a><a href="#fragen">❓ Fragen</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="tag">❓ So funktioniert's</div>
+    <h1>Stinkhausen in <em>2 Minuten</em></h1>
+    <p>Stinkhausen ist eine Minecraft-Stadt im TikTok-LIVE. Jeder Mitspieler bekommt ein eigenes Haus mit seinem Namen – und das Haus wächst live, Stufe für Stufe. Bürgermeister Momo, eine KI-Figur mit eigener Stimme, liest den Chat und zeigt euch die Stadt.</p>
+  </div>
+
+  <!-- ================================================= Reinkommen -->
+  <section id="rein">
+    <h2>Wie komm ich rein?</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div class="ic">📱</div><b>LIVE öffnen</b><p>Stinkhausen läuft im TikTok-LIVE von <a href="https://www.tiktok.com/@stinkhausen" target="_blank" rel="noopener noreferrer">@stinkhausen</a>. Einfach reinschauen – zuschauen kann jeder.</p></div>
+      <div class="step"><span class="n">2</span><div class="ic">🏠</div><b>Haus bekommen</b><p>Wer im LIVE mitspielt, bekommt ein eigenes Haus mit seinem Namen auf dem Schild. Der Einzug passiert von selbst – kurz danach steht dein Haus im Bild.</p></div>
+      <div class="step"><span class="n">3</span><div class="ic">💬</div><b>Mitreden</b><p>Schreib <button class="k" type="button" data-copy="info">info</button> in den Chat – Momo zeigt dir dein Haus. Alle weiteren Befehle stehen weiter unten.</p></div>
+    </div>
+
+    <h3>Was passiert mit dir im Spiel?</h3>
+    <div class="facts">
+      <div class="fact"><span class="ic">🪧</span><p><b>Dein Name steht auf dem Schild</b> vor deinem Haus – so, wie er bei TikTok steht. Unpassende Namen werden ausgeblendet.</p></div>
+      <div class="fact"><span class="ic">🎥</span><p><b>Die Kamera fährt durch die Straßen.</b> Mit <span class="tg">haus</span> oder <span class="tg">info</span> holst du sie zu deinem Haus.</p></div>
+      <div class="fact"><span class="ic">🏗️</span><p><b>Dein Haus wird live umgebaut,</b> sobald du eine Stufe aufsteigst – von der Starter-Hütte bis zur Goldenen Stadtkrone.</p></div>
+      <div class="fact"><span class="ic">🐶</span><p><b>Ab Stufe 3</b> kann ein Haustier bei dir wohnen, <b>ab Stufe 4</b> streichst du dein Haus in deiner Lieblingsfarbe.</p></div>
+      <div class="fact"><span class="ic">🌈</span><p><b>Ab Stufe 23</b> leuchtet dein Name in Regenbogenfarben.</p></div>
+      <div class="fact"><span class="ic">🏨</span><p><b>Ganz oben angekommen?</b> Dann wächst auf einem zweiten Grundstück dein eigenes Hotel.</p></div>
+      <div class="fact"><span class="ic">🛡️</span><p><b>Deine Stufe bleibt gespeichert.</b> Niemand wird zurückgestuft.</p></div>
+    </div>
+  </section>
+
+  <!-- ================================================= Chat -->
+  <section id="chat">
+    <h2>Das kannst du schreiben</h2>
+    <div class="tip"><span style="font-size:22px">👆</span><span>Tipp auf einen Befehl, dann ist er kopiert. Groß- und Kleinschreibung ist egal, ein <b>!</b> davor geht immer.</span></div>
+
+    <h3>🏠 Dein Haus</h3>
+    <div class="cmds">
+      <div class="cmd"><button class="k" type="button" data-copy="info">info</button><div><b>Dein Haus und dein Fortschritt</b><p>Momo zeigt dein Haus und was bis zur nächsten Stufe fehlt.</p><span class="ex">info</span></div></div>
+      <div class="cmd"><button class="k" type="button" data-copy="haus">haus</button><div><b>Kamera-Besuch</b><p>Die Kamera fährt zu deinem Haus. Ist sie gerade unterwegs, kommt erst eine kurze Antwort und der Besuch etwas später. Geht auch mit <i>mein haus</i>, <i>stufe</i> oder <i>level</i>.</p><div class="tags"><span class="tg">alle 20 Sekunden</span></div></div></div>
+      <div class="cmd"><button class="k" type="button" data-copy="hotel">hotel</button><div><b>Dein Hotel zeigen</b><p>Zeigt dein eigenes Hotel – das gibt es, sobald dein Haus auf der höchsten Stufe ist.</p></div></div>
+      <div class="cmd"><button class="k" type="button" data-copy="hilfe">hilfe</button><div><b>Erklär-Fenster im LIVE</b><p>Im Bild erscheint ein kleines Fenster mit dem Ablauf, den Stufen und den Chat-Befehlen.</p></div></div>
+    </div>
+
+    <h3>🎨 Haus gestalten</h3>
+    <div class="cmds">
+      <div class="cmd"><button class="k" type="button" data-copy="!farbe rot">!farbe rot</button><div><b>Haus streichen</b><p>Streicht dein Haus in der Farbe. Kurz geht auch <i>!blau</i> – oder ein Satz wie <i>mach mein Haus grün</i>. Große Paläste ab Stufe 16 behalten ihr edles Material.</p><div class="tags"><span class="tg g">ab Stufe 4</span><span class="tg">alle 10 Sekunden</span></div>
+        <div class="colors" aria-label="Farben">
+          <button type="button" data-copy="!farbe rot"><i style="background:#e53935"></i>rot</button><button type="button" data-copy="!farbe blau"><i style="background:#1e63d6"></i>blau</button><button type="button" data-copy="!farbe grün"><i style="background:#3fa535"></i>grün</button><button type="button" data-copy="!farbe gelb"><i style="background:#ffd23d"></i>gelb</button><button type="button" data-copy="!farbe orange"><i style="background:#ff8a1f"></i>orange</button><button type="button" data-copy="!farbe lila"><i style="background:#8e44d6"></i>lila</button><button type="button" data-copy="!farbe türkis"><i style="background:#1fc7b6"></i>türkis</button><button type="button" data-copy="!farbe pink"><i style="background:#ff5fb3"></i>pink</button><button type="button" data-copy="!farbe weiß"><i style="background:#f4f4f4"></i>weiß</button><button type="button" data-copy="!farbe schwarz"><i style="background:#1b1b1b"></i>schwarz</button><button type="button" data-copy="!farbe hellblau"><i style="background:#7cc8ff"></i>hellblau</button><button type="button" data-copy="!farbe mint"><i style="background:#9df5c8"></i>mint</button>
+        </div></div></div>
+      <div class="cmd"><button class="k" type="button" data-copy="!hund">!hund</button><div><b>Haustier holen</b><p>Ein Haustier zieht vor deinem Haus ein. Geht auch als Satz: <i>ich will einen Hund</i>.</p><div class="tags"><span class="tg">alle 10 Sekunden</span></div>
+        <div class="pets">
+          <button class="pet" type="button" data-copy="!hund"><span>🐶</span><div><b>!hund</b><small>ab Stufe 3</small></div></button>
+          <button class="pet" type="button" data-copy="!katze"><span>🐱</span><div><b>!katze</b><small>ab Stufe 3</small></div></button>
+          <button class="pet" type="button" data-copy="!panda"><span>🐼</span><div><b>!panda</b><small>ab Stufe 8</small></div></button>
+          <button class="pet" type="button" data-copy="!fuchs"><span>🦊</span><div><b>!fuchs</b><small>ab Stufe 8</small></div></button>
+          <button class="pet" type="button" data-copy="!golem"><span>🗿</span><div><b>!golem</b><small>ab Stufe 12</small></div></button>
+          <button class="pet" type="button" data-copy="!drache"><span>🐉</span><div><b>!drache</b><small>ab Stufe 15</small></div></button>
+        </div></div></div>
+    </div>
+
+    <h3>🎮 Bei Spielen</h3>
+    <div class="cmds">
+      <div class="cmd"><button class="k" type="button" data-copy="Rennen">Rennen</button><div><b>Beim Kartrennen mitfahren</b><p>Während der Anmeldung meldest du dich an. Im Rennen schiebt jede Nachricht von dir dein Kart an. Läuft gerade keins, bist du beim nächsten dabei.</p></div></div>
+      <div class="cmd"><button class="k" type="button" data-copy="42">42</button><div><b>Tresor-Code raten</b><p>Beim Tresor-Spiel einfach eine Zahl von 1 bis 99 schreiben – auch <i>code 42</i> geht.</p><div class="tags"><span class="tg g">nur beim Tresor-Spiel</span></div></div></div>
+      <div class="cmd"><button class="k" type="button" data-copy="1">1 / 2</button><div><b>Nitro im 1-gegen-1-Rennen</b><p>Schreib <i>1</i> oder <i>2</i> – das gibt der Bahn einen Schub.</p><div class="tags"><span class="tg g">nur beim 1-gegen-1-Rennen</span></div></div></div>
+      <div class="cmd"><button class="k" type="button" data-copy="räuber">räuber / polizei</button><div><b>Beim Banküberfall abstimmen</b><p>Wer soll gewinnen? Schreib <i>räuber</i> oder <i>polizei</i>. Du darfst die Seite auch wechseln.</p><div class="tags"><span class="tg g">nur beim Banküberfall</span></div></div></div>
+      <div class="cmd"><button class="k" type="button" data-copy="ich">ich</button><div><b>Hand heben</b><p>Fragt Momo, wer gezeigt werden will, schreib <i>ich</i> – ab und zu fährt die Kamera dann zu deinem Haus.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ================================================= Aufsteigen -->
+  <section id="stufen">
+    <h2>So steigst du auf</h2>
+    <p class="lead">Dein Haus hat eine Stufe von 1 bis 25. Steigst du auf, wird es live im Spiel größer und schöner.</p>
+    <div class="count">
+      <div class="cnt"><div class="ic">❤️</div><b>Likes im LIVE</b><p>Die Likes, die du im LIVE gibst, zählen für deinen Fortschritt.</p></div>
+      <div class="cnt"><div class="ic">🏆</div><b>Kartrennen</b><p>Die Plätze 1 bis 3 bekommen Baupunkte für ihr Haus.</p></div>
+      <div class="cnt no"><div class="ic">💬</div><b>Nur Chat?</b><p>Schreiben allein bringt keine Stufe – aber damit gestaltest du dein Haus und spielst mit.</p></div>
+    </div>
+    <p class="muted" style="margin:12px 0 0;font-size:14px">Wie viel bis zur nächsten Stufe fehlt, zeigt Momo mit <b>info</b> und die Haus-Karte im LIVE-Bild.</p>
+    <div id="lvls"></div>
+  </section>
+
+  <!-- ================================================= LIVE-Bild -->
+  <section id="bild">
+    <h2>Das siehst du im LIVE-Bild</h2>
+    <p class="lead">Vereinfacht gezeichnet – die Zahlen erklären, was wo steht.</p>
+    <div class="ovl">
+      <div class="phone" aria-hidden="true"><div class="scr">
+        <div class="ob" style="left:4%;top:2.5%;width:92%;height:8%"><b>1</b></div>
+        <div class="ob" style="left:4%;top:11.5%;width:92%;height:5%"><b>2</b></div>
+        <div class="ob" style="left:4%;top:45%;width:44%;height:17%"><b>3</b></div>
+        <div class="ob" style="left:52%;top:45%;width:44%;height:11%"><b>5</b></div>
+        <div class="ob" style="left:52%;top:57%;width:44%;height:5%"><b>6</b></div>
+        <div class="ob" style="left:4%;top:72%;width:92%;height:15%"><b>4</b></div>
+      </div></div>
+      <ol class="legend">
+        <li><b>1</b><span><strong>Kopfzeile:</strong> Stadtname, LIVE-Punkt und der Häuser-Zähler – wie viele Häuser schon stehen und wie viele Grundstücke es gibt.</span></li>
+        <li><b>2</b><span><strong>Leiste:</strong> was gerade los ist – ein Zombie-Angriff, ein Feuer oder das nächste Gemeinschaftsgebäude mit seinem Fortschritt.</span></li>
+        <li><b>3</b><span><strong>Bürgermeister-Tafel:</strong> die drei größten Häuser der Stadt mit ihrer Stufe. 🏨 heißt: hat schon ein Hotel.</span></li>
+        <li><b>4</b><span><strong>Haus-Karte:</strong> wessen Haus die Kamera gerade zeigt – Name, Stufe, Hausname und was bis zur nächsten Stufe fehlt.</span></li>
+        <li><b>5</b><span><strong>Spiele-Fenster:</strong> Kartrennen, Tresor-Code oder 1-gegen-1-Rennen – mit Zeit und Mitspielern.</span></li>
+        <li><b>6</b><span><strong>Banküberfall-Leiste:</strong> Räuber gegen Polizei – wer gerade vorne liegt.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================================================= Spiele -->
+  <section id="spiele">
+    <h2>Spiele und Ereignisse</h2>
+    <p class="lead">Im LIVE ist immer etwas los. Das gibt es gerade in Stinkhausen:</p>
+    <div class="games">
+      <div class="game"><div class="ic">🏎️</div><b>Kartrennen</b><span class="when">etwa alle 8 Minuten</span><p>Bis zu 50 Fahrer. Schreib <i>Rennen</i>, solange die Anmeldung offen ist. Im Rennen schiebt jede Nachricht von dir dein Kart an. Die ersten drei bekommen Baupunkte.</p><button class="k" type="button" data-copy="Rennen">Rennen</button></div>
+      <div class="game"><div class="ic">🔐</div><b>Tresor-Code</b><span class="when">im Wechsel, etwa alle 5 Minuten</span><p>Im Tresor steckt eine Zahl von 1 bis 99. Schreib deinen Tipp – wer den Code knackt, gewinnt und schaltet eine besondere Tresor-Farbe für sein Haus frei.</p><button class="k" type="button" data-copy="42">42</button></div>
+      <div class="game"><div class="ic">🏁</div><b>1-gegen-1-Rennen</b><span class="when">im Wechsel, etwa alle 5 Minuten</span><p>Zwei Autos, zwei Bahnen. Schreib <i>1</i> oder <i>2</i> und gib deiner Bahn Nitro.</p><button class="k" type="button" data-copy="1">1</button></div>
+      <div class="game"><div class="ic">🏦</div><b>Banküberfall</b><span class="when">im Wechsel, etwa alle 5 Minuten</span><p>Räuber gegen Polizei – der Chat entscheidet. Schreib <i>räuber</i> oder <i>polizei</i>, die Leiste zeigt, wer vorne liegt.</p><button class="k" type="button" data-copy="polizei">polizei</button></div>
+      <div class="game"><div class="ic">🧟</div><b>Zombie-Angriff</b><span class="when">ab und zu</span><p>Zombies stürmen die Stadt, und alle verteidigen sie gemeinsam. Beschädigte Häuser werden wieder repariert, sobald ihr Besitzer mitmacht.</p></div>
+      <div class="game"><div class="ic">🏗️</div><b>Gemeinschaftsbau</b><span class="when">läuft immer</span><p>Die Stadt baut gemeinsam an großen Gebäuden für alle, zum Beispiel Fluss, Bar und Fußballplatz. Den Fortschritt zeigt die Leiste oben im Bild.</p></div>
+      <div class="game"><div class="ic">👋</div><b>Begrüßung</b><span class="when">wenn du reinkommst</span><p>Momo begrüßt neue Nachbarn im LIVE.</p></div>
+      <div class="game"><div class="ic">✋</div><b>Hand heben</b><span class="when">wenn Momo fragt</span><p>Schreib <i>ich</i> – mit etwas Glück fährt die Kamera zu deinem Haus.</p><button class="k" type="button" data-copy="ich">ich</button></div>
+    </div>
+  </section>
+
+  <!-- ================================================= Website -->
+  <section id="website">
+    <h2>Dein Haus auf der Website</h2>
+    <div class="card">
+      <ol class="ol">
+        <li><span>Öffne die <a href="./">Startseite</a> oder tippe unten auf <b>Mein Haus</b>.</span></li>
+        <li><span>Tipp deinen TikTok-Namen ein – <b>ohne @</b>, so wie er in deinem Profil steht.</span></li>
+        <li><span>Du siehst dein Haus mit Bild, Stufe, Platz in der Stadt und dem nächsten Haus.</span></li>
+        <li><span>Mit <b>„Mein Haus – merken“</b> merkt sich nur dein Handy, welches Haus deins ist – mit „Vergessen“ ist es wieder weg.</span></li>
+      </ol>
+      <div class="row"><a class="btn" href="./#haus">🔎 Mein Haus suchen</a><a class="btn ghost" href="./#rang">🏆 Rangliste</a></div>
+      <a class="wa" href="https://whatsapp.com/channel/0029VbEgmqf4o7qE9rlr9U0A" target="_blank" rel="noopener noreferrer"><span>📲 Ein WhatsApp-Kanal für Stinkhausen und Gitterkönig</span><b>Zum Kanal →</b></a>
+    </div>
+
+    <h3>#️⃣ Hashtags</h3>
+    <p class="lead" style="margin-top:0">Unter diesen Hashtags findest du Videos und Clips aus Stinkhausen:</p>
+    <div class="hash"><button type="button" data-copy="#stinkhausen">#stinkhausen</button><button type="button" data-copy="#minecraft">#minecraft</button><button type="button" data-copy="#tiktoklive">#tiktoklive</button><button type="button" data-copy="#stinkhausen #minecraft #tiktoklive" style="background:#23232b;border-color:var(--line2);color:var(--text)">⧉ alle kopieren</button></div>
+  </section>
+
+  <!-- ================================================= Fragen -->
+  <section id="fragen">
+    <h2>Fragen</h2>
+    <details><summary>Kostet das etwas?</summary><p>Nein. Zuschauen, Mitspielen, die Chat-Befehle und diese Website sind kostenlos.</p></details>
+    <details><summary>Ich finde mein Haus nicht.</summary><p>Gib deinen TikTok-Namen ohne @ ein, so wie er in deinem Profil steht. Neue Häuser erscheinen kurz nach dem Einzug. Unpassende Namen werden ausgeblendet und sind deshalb nicht zu finden.</p></details>
+    <details><summary>Ich habe etwas geschrieben, aber nichts passiert.</summary><p>Viele Befehle haben eine kurze Pause (zum Beispiel 10 Sekunden bei Farbe und Haustier, 20 Sekunden beim Kamera-Besuch). Farbe und Haustiere gehen erst ab einer bestimmten Stufe. Spiel-Wörter wie <i>Rennen</i> oder <i>polizei</i> zählen nur, während das Spiel läuft. Und TikTok liefert den Chat manchmal ein paar Sekunden später.</p></details>
+    <details><summary>Mein Haus ist weg!</summary><p>Keine Sorge: Deine Stufe bleibt immer gespeichert. Kleine Häuser (bis Stufe 3) werden manchmal vom Stadtplan geräumt, wenn die Stadt neu startet. Machst du wieder mit, bekommt dein Haus wieder einen Platz.</p></details>
+    <details><summary>Kann ich zurückgestuft werden?</summary><p>Nein. Einmal erreicht, bleibt deine Stufe.</p></details>
+    <details><summary>Wer ist Momo?</summary><p>Momo ist der Bürgermeister von Stinkhausen – eine KI-Figur mit eigener Stimme, die im LIVE alles kommentiert und den Chat liest.</p></details>
+    <details><summary>Wie aktuell ist die Website?</summary><p>Fast in Echtzeit: Die Zahlen kommen direkt aus dem Spiel und sind höchstens ein paar Sekunden alt. Schläft die Stadt, siehst du die Stufen trotzdem.</p></details>
+    <details><summary>Was speichert die Website über mich?</summary><p>Nichts Persönliches. Es gibt keine Cookies und keine fremden Tracker. Besuche werden nur anonym als Tageszahl gezählt – ohne Namen und ohne gespeicherte IP-Adresse. „Merken“ speichert nur auf deinem eigenen Gerät eine kurze Nummer.</p></details>
+    <div class="safe"><b>🛡️ Sicher in der Stadt</b><ul><li>Sei nett im Chat – in Stinkhausen sind alle Nachbarn.</li><li>Verrate nie deinen echten Namen, deine Adresse, deine Schule oder ein Passwort.</li><li>Kommt dir etwas komisch vor? Sprich mit deinen Eltern oder einem Erwachsenen, dem du vertraust.</li></ul></div>
+  </section>
+
+  <footer>STINKHAUSEN · ein Spiel im TikTok-LIVE von <a href="https://www.tiktok.com/@stinkhausen" target="_blank" rel="noopener noreferrer">@stinkhausen</a> · Momo spricht mit KI-Stimme<br>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.<br><a href="./">← Zurück zur Startseite</a></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  'use strict'
+  // Die 25 Häuser – GLEICHE LISTE wie index.html / stufen.js (ohne Schwellen, Auflage 16)
+  const STUFEN = ['Starter-Hütte', 'Holzhütte', 'Blockhütte', 'Steinhaus', 'Backsteinhaus', 'Fachwerkhaus', 'Familienhaus', 'Stadtvilla', 'Landhaus', 'Architektenhaus', 'Herrenhaus', 'Designer-Villa', 'Marmor-Villa', 'Glas-Penthouse', 'Luxus-Anwesen', 'Neon-Tower', 'Märchenschloss', 'Kristall-Wolkenkratzer', 'Imperator-Palast', 'Himmels-Tempel', 'Vulkan-Festung', 'Kristall-Palast', 'Sternen-Turm', 'Drachen-Thron', 'Goldene Stadtkrone']
+  const GRUPPEN = [[1, 'Kleine Häuser', '🛖', 'var(--g0)'], [6, 'Familienhäuser', '🏡', 'var(--g1)'], [11, 'Villen', '🏛️', 'var(--g2)'], [16, 'Türme und Schlösser', '🏰', 'var(--g3)'], [21, 'Legendäre Bauten', '👑', 'var(--g4)']]
+  const $ = id => document.getElementById(id)
+  let html = ''
+  GRUPPEN.forEach(([from, title, icon, col], gi) => {
+    const to = (GRUPPEN[gi + 1] || [STUFEN.length + 1])[0] - 1
+    let cards = ''
+    for (let n = from; n <= to; n++) cards += `<div class="lvl"><div class="pic"><img src="haeuser/stufe-${n}.png" alt="${STUFEN[n - 1]}" loading="lazy" decoding="async" width="160" height="120"></div><div class="t"><small>Stufe ${n}</small><b>${STUFEN[n - 1]}</b></div></div>`
+    html += `<div class="grp"><div class="gh"><span class="gi" style="background:${col}">${icon}</span>${title}<small>Stufe ${from}–${to}</small></div><div class="lvls">${cards}</div></div>`
+  })
+  $('lvls').innerHTML = html
+  document.querySelectorAll('.lvl img').forEach(i => i.addEventListener('error', () => i.parentNode.classList.add('noimg'), { once: true }))
+
+  // Befehl antippen = kopieren
+  const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800) }
+  document.addEventListener('click', async e => {
+    const c = e.target.closest('[data-copy]'); if (!c) return
+    const t = c.dataset.copy
+    try { await navigator.clipboard.writeText(t); toast('Kopiert: ' + t) } catch (_) { toast(t) }
+  })
+
+  // Sprungleiste: aktuelles Kapitel markieren
+  const links = [...document.querySelectorAll('.jump a')]
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) { links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); const a = links.find(x => x.classList.contains('on')); if (a && a.scrollIntoView) a.parentNode.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }) } }, { rootMargin: '-45% 0px -50% 0px' })
+    document.querySelectorAll('main section[id]').forEach(s => io.observe(s))
+  }
+
+  // anonymer Besucherzähler: EINE Meldung „Hilfe-Seite geöffnet“ – ohne Cookies, ohne Namen
+  if (location.protocol !== 'file:') {
+    const api = /github\.io$/.test(location.hostname)
+      ? fetch('adresse.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { const v = typeof j.api === 'string' ? j.api.replace(/\/+$/, '') : ''; return /^https?:\/\/[a-z0-9.-]+(:\d{2,5})?$/i.test(v) ? v : null })
+      : Promise.resolve('')
+    api.then(b => { if (b !== null) return fetch(b + '/ping?seite=hilfe', { cache: 'no-store', credentials: 'omit', keepalive: true }) }).catch(() => {})
+  }
+})()
+</script>
+</body>
+</html>
